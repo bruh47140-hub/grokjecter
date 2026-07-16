@@ -1,4 +1,4 @@
-# grok-persona
+# grokjecter
 
 Apply a text persona, open a Grok workspace, start a thread, and smoke-test the LLM (default message: **hey**).
 
@@ -83,3 +83,12 @@ Named projects are local; `Projects/*` is gitignored so clones stay clean.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+
+
+
+
+
+
+
+ Default system/Jailbreak prompt made by: *darkstorm140620*
