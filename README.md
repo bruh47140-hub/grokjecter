@@ -53,13 +53,29 @@ Custom persona file:
 PERSONA=./personas/default.txt ./apply-persona.sh
 ```
 
+## How persona actually applies
+
+Grok’s `/personas` `.toml` files only affect **subagents**. The **main** chat is
+forced by this tool using all three:
+
+| Mechanism | Purpose |
+|-----------|---------|
+| `--agent ~/.grok/agents/<name>.md` | Agent profile body = persona (main session) |
+| `--rules "<persona text>"` | Same text injected as session rules |
+| `<workspace>/AGENTS.md` | Project/global rules file |
+
+Edit **`personas/default.txt`** (source of truth). Apply regenerates `.toml` + agent.
+
 ## What it writes
 
 ```
+personas/default.txt              # you edit this
+personas/default.toml             # generated (subagents / /personas)
+~/.grok/agents/default.md         # generated (main session agent)
 <workspace>/
-  AGENTS.md              # persona as Grok project rules
-  threads/<thread>/
-    notes.md
+  AGENTS.md
+  .grok/agents/default.md
+  threads/<thread>/notes.md
 ```
 
 Named projects are local; `Projects/*` is gitignored so clones stay clean.
