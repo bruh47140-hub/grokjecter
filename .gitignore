@@ -1,0 +1,24 @@
+# local project work (not for git)
+Projects/*
+!Projects/.gitkeep
+!Projects/README.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# secrets / local overrides
+*.local
+*.local.*
+.env
+.env.*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
